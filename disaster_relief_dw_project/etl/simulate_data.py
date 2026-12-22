@@ -8,22 +8,20 @@ Grounding strategy (see project proposal, Section 6.1):
   - dim_disaster_event: REAL historical Bangladesh disasters (name, type, real dates)
   - fact_* tables: SIMULATED operational figures (deaths/aid/deployment/donations),
     since granular day-by-day operational data of this kind is not publicly available.
-    Magnitudes are calibrated to be roughly plausible relative to each event's real,
-    publicly reported severity, but exact figures are NOT actual reported statistics.
+    Event-level death totals are anchored to reported tolls (see REPORTED_DEATHS), but
+    the split across districts and days, and every other measure, is simulated.
 """
 
 import csv
 import random
 import numpy as np
 from datetime import date, timedelta
-from faker import Faker
+from pathlib import Path
 
 random.seed(42)
 np.random.seed(42)
-fake = Faker()
-Faker.seed(42)
 
-OUT = "data"
+OUT = Path(__file__).resolve().parent.parent / "data"
 
 # ------------------------------------------------------------------
 # 1. dim_location — real Bangladesh divisions & districts
@@ -51,7 +49,8 @@ DIVISIONS = {
 
 location_rows = []
 location_key = 1
-district_to_key = {}
+district_versions = {}  # district -> [(valid_from, valid_to, location_key)], for SCD2 lookups
+district_to_key = {}    # district -> CURRENT version key (used for dim_shelter)
 for division, districts in DIVISIONS.items():
     for (district, lat, lon, pop) in districts:
         vulnerability = round(np.random.uniform(4.0, 9.5), 2)
@@ -70,7 +69,23 @@ for division, districts in DIVISIONS.items():
             "valid_from": "2022-01-01", "valid_to": None, "is_current": True
         })
         district_to_key[district] = location_key  # current version key
+        district_versions[district] = [("2007-01-01", "2021-12-31", location_key - 1),
+                                       ("2022-01-01", "9999-12-31", location_key)]
         location_key += 1
+
+
+def location_key_on(district, day):
+    """SCD Type 2 lookup: the district version that was valid on the fact's own date."""
+    iso = day.isoformat()
+    for valid_from, valid_to, key in district_versions[district]:
+        if valid_from <= iso <= valid_to:
+            return key
+    raise ValueError(f"No version of {district} is valid on {iso}")
+
+
+# Simulated: how easily relief reaches each district (1.0 = average). Without this, aid simply
+# mirrors impact and the DSS "aid gap" factor would carry no information of its own.
+aid_access = {d: float(np.random.uniform(0.5, 1.5)) for d in district_to_key}
 
 # ------------------------------------------------------------------
 # 2. dim_disaster_event — REAL Bangladesh disasters (verified names/dates)
@@ -165,7 +180,7 @@ for district in affected_districts:
         shelter_key += 1
 
 # ------------------------------------------------------------------
-# 7. dim_time — daily grain, 2015-01-01 to 2026-07-22
+# 7. dim_time — daily grain, 2007-01-01 to 2026-07-22
 # ------------------------------------------------------------------
 start, end = date(2007, 1, 1), date(2026, 7, 22)
 time_rows = []
@@ -184,6 +199,24 @@ while d <= end:
 # ------------------------------------------------------------------
 SEVERITY_SCALE = {"Low": 0.3, "Medium": 0.6, "High": 1.0, "Catastrophic": 2.2}
 
+# Event-level deaths, allocated across the districts modelled here. Sources are in docs/README.md.
+REPORTED_DEATHS = {
+    "Cyclone Sidr": 3406,
+    "Cyclone Aila": 190,
+    "2017 Sunamganj Flash Flood": 10,           # ASSUMPTION: no official toll found
+    "2020 South Asian Floods (Bangladesh)": 251,
+    "Cyclone Amphan": 26,
+    "2022 Sylhet-Sunamganj Flood": 59,          # Sylhet division only
+    "Cyclone Mocha": 0,                         # ASSUMPTION: no reported toll found
+    "August 2024 Bangladesh Floods": 71,
+}
+
+
+def split_count(total, weights):
+    """Split a whole-number total across days/districts in proportion to weights (sum is exact)."""
+    weights = np.asarray(weights, dtype=float)
+    return np.random.multinomial(int(total), weights / weights.sum())
+
 impact_rows, aid_rows, deploy_rows, donation_rows = [], [], [], []
 impact_key = aid_key = deploy_key = donation_key = 1
 
@@ -194,22 +227,29 @@ for dis in disasters:
     n_days = max((ed - sd).days + 1, 1)
     relief_end = ed + timedelta(days=random.randint(14, 30))  # relief ops continue past the event
 
-    for district in dis["districts"]:
-        loc_key = district_to_key[district]
+    # Impact is generated as EVENT TOTALS and then spread over the days. Generating it per day
+    # would make a 47-day flood look far worse than a 2-day cyclone purely because it is longer.
+    district_deaths = split_count(REPORTED_DEATHS[dis["event_name"]],
+                                  np.random.dirichlet([4] * len(dis["districts"])))
 
-        # ---- fact_disaster_impact: one row per day of the event ----
+    for d_idx, district in enumerate(dis["districts"]):
+
+        # ---- fact_disaster_impact: one row per day of the event (NEW cases that day) ----
+        day_weights = [max(1 - i / n_days, 0.15) for i in range(n_days)]  # impact is front-loaded
+        deaths = split_count(district_deaths[d_idx], day_weights)
+        injured = split_count(np.random.gamma(4, 100 * scale), day_weights)
+        displaced = split_count(np.random.gamma(4, 12_500 * scale), day_weights)
+        houses = split_count(np.random.gamma(4, 2_500 * scale), day_weights)
+        loss = np.random.gamma(4, 75_000_000 * scale) * np.array(day_weights) / sum(day_weights)
         for day_offset in range(n_days):
             day = sd + timedelta(days=day_offset)
-            time_key = int(day.strftime("%Y%m%d"))
-            severity_decay = max(1 - day_offset / max(n_days, 1), 0.15)  # impact front-loaded
             impact_rows.append({
-                "fact_key": impact_key, "time_key": time_key, "location_key": loc_key,
+                "fact_key": impact_key, "time_key": int(day.strftime("%Y%m%d")),
+                "location_key": location_key_on(district, day),
                 "disaster_key": dis["disaster_key"],
-                "deaths": int(np.random.poisson(3 * scale * severity_decay)),
-                "injured": int(np.random.poisson(15 * scale * severity_decay)),
-                "displaced": int(np.random.gamma(2, 2000 * scale * severity_decay)),
-                "houses_damaged": int(np.random.gamma(2, 400 * scale * severity_decay)),
-                "economic_loss_bdt": round(np.random.gamma(2, 8_000_000 * scale * severity_decay), 2)
+                "deaths": int(deaths[day_offset]), "injured": int(injured[day_offset]),
+                "displaced": int(displaced[day_offset]), "houses_damaged": int(houses[day_offset]),
+                "economic_loss_bdt": round(float(loss[day_offset]), 2)
             })
             impact_key += 1
 
@@ -221,9 +261,9 @@ for dis in disasters:
             decay = max(1 - day_offset / rel_days, 0.2)
             for org in random.sample(organizations, k=random.randint(2, 4)):
                 for res in random.sample(resource_types, k=random.randint(1, 3)):
-                    qty = round(np.random.gamma(2, 500 * scale * decay), 1)
+                    qty = round(np.random.gamma(2, 500 * scale * decay * aid_access[district]), 1)
                     aid_rows.append({
-                        "fact_key": aid_key, "time_key": time_key, "location_key": loc_key,
+                        "fact_key": aid_key, "time_key": time_key, "location_key": location_key_on(district, day),
                         "organization_key": org["organization_key"],
                         "resource_type_key": res["resource_type_key"],
                         "disaster_key": dis["disaster_key"],
@@ -234,7 +274,7 @@ for dis in disasters:
                     aid_key += 1
 
         # ---- fact_resource_deployment: daily, with shelter linkage where applicable ----
-        district_shelters = [s for s in shelter_rows if s["location_key"] == loc_key]
+        district_shelters = [s for s in shelter_rows if s["location_key"] == district_to_key[district]]
         for day_offset in range(0, rel_days, 3):
             day = sd + timedelta(days=day_offset)
             time_key = int(day.strftime("%Y%m%d"))
@@ -247,7 +287,7 @@ for dis in disasters:
                     cap = shelter["capacity"]
                     occ = int(cap * np.random.uniform(0.4, 1.3) * decay)  # can exceed capacity (overcrowding)
                 deploy_rows.append({
-                    "fact_key": deploy_key, "time_key": time_key, "location_key": loc_key,
+                    "fact_key": deploy_key, "time_key": time_key, "location_key": location_key_on(district, day),
                     "organization_key": org["organization_key"], "disaster_key": dis["disaster_key"],
                     "shelter_key": shelter["shelter_key"] if shelter else None,
                     "personnel_deployed": int(np.random.gamma(2, 20 * scale * decay)),
@@ -278,8 +318,8 @@ for dis in disasters:
 # WRITE ALL CSVs
 # ------------------------------------------------------------------
 def write_csv(filename, rows, fieldnames):
-    path = f"{OUT}/{filename}"
-    with open(path, "w", newline="") as f:
+    path = OUT / filename
+    with open(path, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(rows)

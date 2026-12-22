@@ -4,16 +4,21 @@ Run this AFTER export_dashboard_data.py, any time the database has changed and y
 want the dashboard to reflect it.
 """
 import json
+from pathlib import Path
 
-with open("dashboard_data.json") as f:
+HERE = Path(__file__).resolve().parent
+
+with open(HERE / "dashboard_data.json", encoding="utf-8") as f:
     data = json.load(f)
 
-with open("dashboard_template.html") as f:
+with open(HERE / "dashboard_template.html", encoding="utf-8") as f:
     html = f.read()
 
 html = html.replace("__DATA_JSON__", json.dumps(data))
 
-with open("dashboard.html", "w") as f:
-    f.write(html)
+# index.html is what a web server opens by default, so keep it identical to dashboard.html
+for name in ("dashboard.html", "index.html"):
+    with open(HERE / name, "w", encoding="utf-8") as f:
+        f.write(html)
 
-print("dashboard.html rebuilt from latest data.")
+print("dashboard.html and index.html rebuilt from latest data.")

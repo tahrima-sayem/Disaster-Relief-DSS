@@ -1,6 +1,9 @@
 import psycopg2
 import psycopg2.extras
 import json
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
 
 conn = psycopg2.connect(host="localhost", dbname="disaster_relief_dw", user="postgres", password="postgres")
 cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
@@ -73,7 +76,7 @@ data["summary"] = q("""
         (SELECT COUNT(*) FROM dim_shelter) AS total_shelters
 """)[0]
 
-with open("dashboard_data.json", "w") as f:
+with open(HERE / "dashboard_data.json", "w", encoding="utf-8") as f:
     json.dump(data, f, indent=2, default=str)
 
 print("Exported dashboard_data.json")

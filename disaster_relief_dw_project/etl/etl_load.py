@@ -8,9 +8,9 @@ Load order respects foreign key dependencies:
 """
 
 import psycopg2
-import os
+from pathlib import Path
 
-DATA_DIR = "data"
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 CONN_PARAMS = dict(host="localhost", dbname="disaster_relief_dw", user="postgres", password="postgres")
 
 # (table_name, csv_file, column_order)
@@ -45,8 +45,8 @@ def main():
     cur = conn.cursor()
     try:
         for table, filename, columns in LOAD_ORDER:
-            path = os.path.join(DATA_DIR, filename)
-            with open(path, "r") as f:
+            path = DATA_DIR / filename
+            with open(path, "r", encoding="utf-8") as f:
                 copy_sql = f"COPY {table} ({columns}) FROM STDIN WITH (FORMAT csv, HEADER true, NULL '')"
                 cur.copy_expert(copy_sql, f)
             cur.execute(f"SELECT COUNT(*) FROM {table}")
@@ -67,6 +67,18 @@ def main():
         ]
         for seq, table, col in seq_fixes:
             cur.execute(f"SELECT setval('{seq}', (SELECT MAX({col}) FROM {table}))")
+        # Integrity check: every fact must use the district version valid on its own date (SCD2)
+        for table in ("fact_disaster_impact", "fact_aid_distribution", "fact_resource_deployment"):
+            cur.execute(f"""
+                SELECT COUNT(*) FROM dw.{table} f
+                JOIN dw.dim_time t ON f.time_key = t.time_key
+                JOIN dw.dim_location l ON f.location_key = l.location_key
+                WHERE t.full_date NOT BETWEEN l.valid_from AND COALESCE(l.valid_to, DATE '9999-12-31')
+            """)
+            bad = cur.fetchone()[0]
+            if bad:
+                raise ValueError(f"{table}: {bad} rows use the wrong SCD version of dim_location")
+        print("  SCD Type 2 check passed: all facts use the version valid on their date")
         conn.commit()
         print("ETL load complete — committed.")
     except Exception as e:

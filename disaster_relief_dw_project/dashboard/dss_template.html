@@ -64,9 +64,15 @@
 <div class="wrap">
 
   <div class="panel">
+    <h2>Disaster Event</h2>
+    <select id="eventSelect" aria-label="Disaster event" style="font:inherit;font-size:13px;padding:7px 10px;border:1px solid var(--line);border-radius:5px;background:#fff;color:var(--ink);max-width:100%;"></select>
+    <p class="weight-note">Districts are compared only with others in the same selection. "All events" is a historical view, not a guide to current need.</p>
+  </div>
+
+  <div class="panel">
     <h2>Priority Weights</h2>
     <div class="weights" id="weights"></div>
-    <p class="weight-note">Priority Score = (Impact × w₁) + (Aid Gap × w₂) + (Shelter Risk × w₃) + (Vulnerability × w₄), each factor normalized 0–1 across districts (shelter risk can exceed 1.0 when occupancy exceeds capacity). Recomputed live in your browser as you move the sliders — no server round-trip.</p>
+    <p class="weight-note">Priority Score = (Impact × w₁) + (Aid Gap × w₂) + (Shelter Risk × w₃) + (Vulnerability × w₄), each factor scaled 0–1 across the districts shown (0 = lowest of them, 1 = highest; vulnerability is its index ÷ 10). Impact = 50% deaths, 30% displaced, 20% economic loss. Aid gap is based on aid received per displaced person. Recomputed live in your browser as you move the sliders — no server round-trip.</p>
   </div>
 
   <div class="panel">
@@ -76,7 +82,7 @@
         <tr>
           <th>#</th><th>District</th><th>Division</th>
           <th class="num">Deaths</th><th class="num">Displaced</th>
-          <th class="num">Aid Received (BDT)</th><th class="num">Shelter Occ.</th>
+          <th class="num">Aid Received (BDT)</th><th class="num">Aid / Displaced (BDT)</th><th class="num">Peak Shelter Occ.</th>
           <th>Priority Score</th><th>Why</th>
         </tr>
       </thead>
@@ -87,11 +93,17 @@
 </div>
 
 <footer>
-  Scores are computed from the same disaster impact, aid distribution, resource deployment, and vulnerability data used elsewhere in this project. Underlying figures for aid, deployment, and shelter occupancy are simulated for this MSc course project; disaster events and geography are real.
+  Scores are computed from the same disaster impact, aid distribution, resource deployment, and vulnerability data used elsewhere in this project. Event-level deaths are anchored to reported tolls; all other figures, and the split of deaths across districts, are simulated for this MSc course project. Disaster events and geography are real.
 </footer>
 
 <script>
-const DISTRICTS = __DATA_JSON__;
+const ROWS = __DATA_JSON__;   // one row per (event, district); disaster_key 0 = all events
+
+const eventSelect = document.getElementById('eventSelect');
+const EVENTS = [...new Map(ROWS.map(r => [r.disaster_key, r])).values()]
+  .sort((a, b) => String(b.start_date || '').localeCompare(String(a.start_date || '')));
+eventSelect.innerHTML = EVENTS.map(e =>
+  `<option value="${e.disaster_key}">${e.event_name}${e.start_date ? ' (' + String(e.start_date).slice(0, 4) + ')' : ''}</option>`).join('');
 
 const WEIGHT_DEFS = [
   { key: 'impact_score', label: 'Impact Severity', color: '#a8532f', default: 40 },
@@ -120,9 +132,9 @@ function currentWeights() {
 function rationale(d, weights) {
   const parts = [];
   if (d.impact_score >= 0.6) parts.push(`severe impact (${d.total_deaths} deaths, ${Number(d.total_displaced).toLocaleString()} displaced)`);
-  if (d.aid_gap_score >= 0.6) parts.push('high need relative to aid received so far');
-  if (d.shelter_risk_score > 1.0) parts.push(`shelters over capacity (${d.peak_occupancy_pct}% peak occupancy)`);
-  else if (d.shelter_risk_score >= 0.9) parts.push('shelters near capacity');
+  if (d.aid_gap_score >= 0.6) parts.push('little aid per displaced person');
+  if (parseFloat(d.peak_occupancy_pct) > 100) parts.push(`shelters over capacity (${d.peak_occupancy_pct}% peak occupancy)`);
+  else if (parseFloat(d.peak_occupancy_pct) >= 90) parts.push('shelters near capacity');
   if (d.vulnerability_score >= 0.8) parts.push('high baseline vulnerability');
   if (parts.length === 0) parts.push('relatively low need across all factors');
   return parts.join('; ');
@@ -134,7 +146,7 @@ function render() {
     document.getElementById(`val-${w.key}`).textContent = Math.round(weights[w.key] * 100) + '%';
   });
 
-  const scored = DISTRICTS.map(d => {
+  const scored = ROWS.filter(d => String(d.disaster_key) === eventSelect.value).map(d => {
     const score = WEIGHT_DEFS.reduce((sum, w) => sum + parseFloat(d[w.key]) * weights[w.key], 0);
     return { ...d, priority: score };
   }).sort((a, b) => b.priority - a.priority);
@@ -145,7 +157,7 @@ function render() {
     const pct = Math.min(100, (d.priority / maxScore) * 100);
     const color = i < 3 ? '#a8532f' : i < 8 ? '#c99a3f' : '#2a6f6b';
     const badges = [];
-    if (d.shelter_risk_score > 1.0) badges.push('<span class="badge high">Over capacity</span>');
+    if (parseFloat(d.peak_occupancy_pct) > 100) badges.push('<span class="badge high">Over capacity</span>');
     if (d.aid_gap_score >= 0.7) badges.push('<span class="badge med">Aid gap</span>');
     return `
       <tr>
@@ -155,6 +167,7 @@ function render() {
         <td class="num">${d.total_deaths}</td>
         <td class="num">${Number(d.total_displaced).toLocaleString()}</td>
         <td class="num">${Number(d.total_aid_delivered).toLocaleString()}</td>
+        <td class="num">${Number(d.aid_per_displaced).toLocaleString()}</td>
         <td class="num">${d.peak_occupancy_pct}%</td>
         <td>
           <div class="score-bar-wrap">
@@ -172,6 +185,7 @@ function render() {
 WEIGHT_DEFS.forEach(w => {
   document.getElementById(`slider-${w.key}`).addEventListener('input', render);
 });
+eventSelect.addEventListener('change', render);
 render();
 </script>
 </body>

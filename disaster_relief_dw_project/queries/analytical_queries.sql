@@ -183,3 +183,17 @@ SELECT district, population, vulnerability_index, valid_from, valid_to, is_curre
 FROM dim_location
 WHERE district = 'Khulna'
 ORDER BY valid_from;
+
+-- 6.2 SCD2 in action: Khulna was hit by Aila (2009) and Amphan (2020). Both facts join to the
+--     population version valid AT THE TIME, not to today's figure.
+SELECT de.event_name, dl.district, dl.population AS population_at_event,
+       cur.population AS population_today,
+       SUM(fi.displaced) AS displaced,
+       ROUND(1000.0 * SUM(fi.displaced) / dl.population, 1) AS displaced_per_1000_people
+FROM fact_disaster_impact fi
+JOIN dim_disaster_event de ON fi.disaster_key = de.disaster_key
+JOIN dim_location dl ON fi.location_key = dl.location_key
+JOIN dim_location cur ON cur.district = dl.district AND cur.is_current
+WHERE dl.district IN ('Khulna', 'Sylhet')
+GROUP BY de.event_name, de.start_date, dl.district, dl.population, cur.population
+ORDER BY dl.district, de.start_date;

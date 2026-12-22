@@ -3,122 +3,122 @@
     {
       "disaster_type": "Cyclone",
       "num_events": 4,
-      "deaths": 85,
-      "displaced": 100226
+      "deaths": 3622,
+      "displaced": 718599
     },
     {
       "disaster_type": "Flood",
       "num_events": 4,
-      "deaths": 1802,
-      "displaced": 2547253
+      "deaths": 391,
+      "displaced": 1488652
     }
   ],
   "yearly_trend": [
     {
       "year": 2007,
-      "deaths": 35,
-      "displaced": 69211,
-      "loss_million_bdt": "273.2"
+      "deaths": 3406,
+      "displaced": 389537,
+      "loss_million_bdt": "2873.7"
     },
     {
       "year": 2009,
-      "deaths": 19,
-      "displaced": 9974,
-      "loss_million_bdt": "104.0"
+      "deaths": 190,
+      "displaced": 151473,
+      "loss_million_bdt": "1230.7"
     },
     {
       "year": 2017,
-      "deaths": 91,
-      "displaced": 125176,
-      "loss_million_bdt": "666.5"
+      "deaths": 10,
+      "displaced": 126999,
+      "loss_million_bdt": "1206.2"
     },
     {
       "year": 2020,
-      "deaths": 732,
-      "displaced": 1163433,
-      "loss_million_bdt": "3999.0"
+      "deaths": 277,
+      "displaced": 679467,
+      "loss_million_bdt": "3938.9"
     },
     {
       "year": 2022,
-      "deaths": 673,
-      "displaced": 935655,
-      "loss_million_bdt": "3714.0"
+      "deaths": 59,
+      "displaced": 370721,
+      "loss_million_bdt": "2746.5"
     },
     {
       "year": 2023,
-      "deaths": 9,
-      "displaced": 9067,
-      "loss_million_bdt": "23.5"
+      "deaths": 0,
+      "displaced": 47780,
+      "loss_million_bdt": "186.1"
     },
     {
       "year": 2024,
-      "deaths": 328,
-      "displaced": 334963,
-      "loss_million_bdt": "1606.7"
+      "deaths": 71,
+      "displaced": 441274,
+      "loss_million_bdt": "2084.4"
     }
   ],
   "top_districts_loss": [
     {
-      "district": "Sylhet",
-      "loss_million_bdt": "1241.5"
+      "district": "Bagerhat",
+      "loss_million_bdt": "1843.0"
     },
     {
       "district": "Habiganj",
-      "loss_million_bdt": "1180.2"
+      "loss_million_bdt": "1473.4"
     },
     {
-      "district": "Sunamganj",
-      "loss_million_bdt": "1115.6"
+      "district": "Sylhet",
+      "loss_million_bdt": "1278.4"
     },
     {
-      "district": "Kurigram",
-      "loss_million_bdt": "894.7"
-    },
-    {
-      "district": "Moulvibazar",
-      "loss_million_bdt": "843.2"
-    },
-    {
-      "district": "Lalmonirhat",
-      "loss_million_bdt": "837.7"
+      "district": "Patuakhali",
+      "loss_million_bdt": "993.1"
     },
     {
       "district": "Tangail",
-      "loss_million_bdt": "823.2"
+      "loss_million_bdt": "964.5"
     },
     {
-      "district": "Jamalpur",
-      "loss_million_bdt": "702.2"
+      "district": "Kurigram",
+      "loss_million_bdt": "903.7"
+    },
+    {
+      "district": "Cumilla",
+      "loss_million_bdt": "863.8"
+    },
+    {
+      "district": "Sunamganj",
+      "loss_million_bdt": "735.6"
     }
   ],
   "aid_by_org": [
     {
-      "org_name": "UNICEF Bangladesh",
-      "cost_million_bdt": "23.06"
-    },
-    {
-      "org_name": "Bangladesh Red Crescent Society",
-      "cost_million_bdt": "22.92"
-    },
-    {
       "org_name": "World Food Programme",
-      "cost_million_bdt": "21.68"
+      "cost_million_bdt": "27.04"
     },
     {
-      "org_name": "Cyclone Preparedness Programme (CPP)",
-      "cost_million_bdt": "21.63"
+      "org_name": "UNICEF Bangladesh",
+      "cost_million_bdt": "27.03"
     },
     {
       "org_name": "BRAC",
-      "cost_million_bdt": "21.55"
+      "cost_million_bdt": "25.94"
+    },
+    {
+      "org_name": "Bangladesh Red Crescent Society",
+      "cost_million_bdt": "25.28"
+    },
+    {
+      "org_name": "Cyclone Preparedness Programme (CPP)",
+      "cost_million_bdt": "24.34"
     },
     {
       "org_name": "Bangladesh Armed Forces (Relief Wing)",
-      "cost_million_bdt": "21.13"
+      "cost_million_bdt": "23.66"
     },
     {
       "org_name": "Department of Disaster Management (DDM)",
-      "cost_million_bdt": "19.02"
+      "cost_million_bdt": "22.37"
     }
   ],
   "resource_distribution": [
@@ -149,102 +149,102 @@
   ],
   "shelter_overcapacity": [
     {
-      "shelter": "Habiganj Community Hall #3 (Habiganj)",
-      "capacity": 150,
-      "peak_occupancy": 185,
-      "pct": "123"
+      "shelter": "Barisal Cyclone Shelter #1 (Barisal)",
+      "capacity": 200,
+      "peak_occupancy": 257,
+      "pct": "129"
     },
     {
-      "shelter": "Sylhet Primary School #2 (Sylhet)",
+      "shelter": "Cumilla Flood Shelter #4 (Cumilla)",
+      "capacity": 1000,
+      "peak_occupancy": 1279,
+      "pct": "128"
+    },
+    {
+      "shelter": "Bhola Cyclone Shelter #1 (Bhola)",
+      "capacity": 150,
+      "peak_occupancy": 188,
+      "pct": "125"
+    },
+    {
+      "shelter": "Lalmonirhat Primary School #2 (Lalmonirhat)",
       "capacity": 300,
-      "peak_occupancy": 369,
-      "pct": "123"
+      "peak_occupancy": 371,
+      "pct": "124"
+    },
+    {
+      "shelter": "Noakhali Cyclone Shelter #1 (Noakhali)",
+      "capacity": 150,
+      "peak_occupancy": 182,
+      "pct": "121"
+    },
+    {
+      "shelter": "Feni Cyclone Shelter #1 (Feni)",
+      "capacity": 1000,
+      "peak_occupancy": 1203,
+      "pct": "120"
     },
     {
       "shelter": "Habiganj Cyclone Shelter #1 (Habiganj)",
       "capacity": 750,
-      "peak_occupancy": 925,
-      "pct": "123"
+      "peak_occupancy": 882,
+      "pct": "118"
     },
     {
       "shelter": "Chattogram Primary School #2 (Chattogram)",
       "capacity": 150,
-      "peak_occupancy": 181,
-      "pct": "121"
-    },
-    {
-      "shelter": "Jamalpur Cyclone Shelter #1 (Jamalpur)",
-      "capacity": 1000,
-      "peak_occupancy": 1177,
-      "pct": "118"
-    },
-    {
-      "shelter": "Sunamganj Flood Shelter #4 (Sunamganj)",
-      "capacity": 200,
-      "peak_occupancy": 234,
-      "pct": "117"
-    },
-    {
-      "shelter": "Moulvibazar Cyclone Shelter #1 (Moulvibazar)",
-      "capacity": 300,
-      "peak_occupancy": 351,
-      "pct": "117"
-    },
-    {
-      "shelter": "Sunamganj Cyclone Shelter #1 (Sunamganj)",
-      "capacity": 200,
-      "peak_occupancy": 232,
+      "peak_occupancy": 174,
       "pct": "116"
     }
   ],
   "donations_by_event": [
     {
       "event_name": "August 2024 Bangladesh Floods",
-      "cash_million_bdt": "21.24",
-      "in_kind_million_bdt": "13.59"
+      "cash_million_bdt": "21.54",
+      "in_kind_million_bdt": "11.63"
     },
     {
       "event_name": "2020 South Asian Floods (Bangladesh)",
-      "cash_million_bdt": "21.21",
-      "in_kind_million_bdt": "13.68"
-    },
-    {
-      "event_name": "Cyclone Sidr",
-      "cash_million_bdt": "19.75",
-      "in_kind_million_bdt": "15.02"
+      "cash_million_bdt": "18.85",
+      "in_kind_million_bdt": "13.04"
     },
     {
       "event_name": "2022 Sylhet-Sunamganj Flood",
-      "cash_million_bdt": "17.50",
-      "in_kind_million_bdt": "18.07"
+      "cash_million_bdt": "18.81",
+      "in_kind_million_bdt": "15.54"
+    },
+    {
+      "event_name": "Cyclone Sidr",
+      "cash_million_bdt": "17.76",
+      "in_kind_million_bdt": "13.65"
     },
     {
       "event_name": "Cyclone Aila",
-      "cash_million_bdt": "5.21",
-      "in_kind_million_bdt": "2.04"
+      "cash_million_bdt": "4.68",
+      "in_kind_million_bdt": "1.89"
     },
     {
       "event_name": "2017 Sunamganj Flash Flood",
-      "cash_million_bdt": "4.06",
-      "in_kind_million_bdt": "2.94"
+      "cash_million_bdt": "3.76",
+      "in_kind_million_bdt": "2.35"
     },
     {
       "event_name": "Cyclone Amphan",
-      "cash_million_bdt": "3.87",
-      "in_kind_million_bdt": "3.40"
+      "cash_million_bdt": "3.45",
+      "in_kind_million_bdt": "2.26"
     },
     {
       "event_name": "Cyclone Mocha",
-      "cash_million_bdt": "1.54",
-      "in_kind_million_bdt": "1.01"
+      "cash_million_bdt": "1.55",
+      "in_kind_million_bdt": "1.13"
     }
   ],
   "summary": {
     "total_events": 8,
-    "total_deaths": 1887,
-    "total_displaced": 2647479,
-    "total_loss_billion_bdt": "10.39",
-    "total_aid_cost_million_bdt": "151.0",
+    "total_deaths": 4013,
+    "total_displaced": 2207251,
+    "total_loss_billion_bdt": "14.27",
+    "total_aid_cost_million_bdt": "175.7",
     "total_shelters": 61
   }
 }

@@ -1,0 +1,428 @@
+ disaster_type | num_events | total_deaths | total_displaced 
+---------------+------------+--------------+-----------------
+ Cyclone       |          4 |         3622 |          718599
+ Flood         |          4 |          391 |         1488652
+(2 rows)
+
+  district   |  division  | total_economic_loss_bdt | total_deaths 
+-------------+------------+-------------------------+--------------
+ Bagerhat    | Khulna     |           1843001409.28 |          741
+ Habiganj    | Sylhet     |           1473435869.39 |           17
+ Sylhet      | Sylhet     |           1278439729.41 |           24
+ Patuakhali  | Barisal    |            993077055.39 |          770
+ Tangail     | Dhaka      |            964482893.94 |           42
+ Kurigram    | Rangpur    |            903674132.97 |           67
+ Cumilla     | Chattogram |            863790224.17 |           11
+ Sunamganj   | Sylhet     |            735604359.72 |           11
+ Chattogram  | Chattogram |            684036209.36 |           29
+ Lalmonirhat | Rangpur    |            653841362.49 |           61
+(10 rows)
+
+ year | total_deaths | total_displaced | total_loss_million_bdt 
+------+--------------+-----------------+------------------------
+ 2007 |         3406 |          389537 |                2873.74
+ 2009 |          190 |          151473 |                1230.73
+ 2017 |           10 |          126999 |                1206.20
+ 2020 |          277 |          679467 |                3938.88
+ 2022 |           59 |          370721 |                2746.45
+ 2023 |            0 |           47780 |                 186.08
+ 2024 |           71 |          441274 |                2084.41
+(7 rows)
+
+                org_name                 | total_food_kg 
+-----------------------------------------+---------------
+ Bangladesh Red Crescent Society         |     126293.50
+ World Food Programme                    |     115878.90
+ BRAC                                    |     114791.40
+ Department of Disaster Management (DDM) |     111603.30
+ UNICEF Bangladesh                       |     108284.10
+ Cyclone Preparedness Programme (CPP)    |      89554.50
+ Bangladesh Armed Forces (Relief Wing)   |      89043.30
+(7 rows)
+
+  district   | total_relief_cost_bdt | total_beneficiaries 
+-------------+-----------------------+---------------------
+ Sylhet      |           19773985.17 |              601848
+ Habiganj    |           17625902.15 |              527807
+ Sunamganj   |           17384578.57 |              520746
+ Moulvibazar |           15844741.58 |              492248
+ Bogura      |           11625562.77 |              361645
+ Kurigram    |           11589242.78 |              350271
+ Tangail     |           11568916.99 |              356694
+ Jamalpur    |           11381643.64 |              379474
+ Noakhali    |            8953127.57 |              266955
+ Chattogram  |            8652055.43 |              272259
+(10 rows)
+
+    category     | num_deliveries | total_quantity 
+-----------------+----------------+----------------
+ Drinking Water  |            677 |       860657.2
+ Food            |            667 |       755449.0
+ Cash Assistance |            665 |       797961.6
+ Blanket         |            650 |       758867.4
+ Medicine        |            643 |       762070.4
+ Tent            |            641 |       764441.1
+(6 rows)
+
+          shelter_name          |  district   | peak_occupancy | capacity | peak_occupancy_pct 
+--------------------------------+-------------+----------------+----------+--------------------
+ Barisal Cyclone Shelter #1     | Barisal     |            257 |      200 |              128.5
+ Cumilla Flood Shelter #4       | Cumilla     |           1279 |     1000 |              127.9
+ Bhola Cyclone Shelter #1       | Bhola       |            188 |      150 |              125.3
+ Lalmonirhat Primary School #2  | Lalmonirhat |            371 |      300 |              123.7
+ Noakhali Cyclone Shelter #1    | Noakhali    |            182 |      150 |              121.3
+ Feni Cyclone Shelter #1        | Feni        |           1203 |     1000 |              120.3
+ Habiganj Cyclone Shelter #1    | Habiganj    |            882 |      750 |              117.6
+ Chattogram Primary School #2   | Chattogram  |            174 |      150 |              116.0
+ Khulna Primary School #2       | Khulna      |            231 |      200 |              115.5
+ Bogura Primary School #2       | Bogura      |            575 |      500 |              115.0
+ Habiganj Primary School #2     | Habiganj    |            345 |      300 |              115.0
+ Chattogram Cyclone Shelter #1  | Chattogram  |            171 |      150 |              114.0
+ Moulvibazar Primary School #2  | Moulvibazar |            171 |      150 |              114.0
+ Satkhira Community Hall #3     | Satkhira    |            167 |      150 |              111.3
+ Cox's Bazar Cyclone Shelter #1 | Cox's Bazar |            221 |      200 |              110.5
+ Bogura Cyclone Shelter #1      | Bogura      |            811 |      750 |              108.1
+ Kurigram Primary School #2     | Kurigram    |            162 |      150 |              108.0
+ Tangail Cyclone Shelter #1     | Tangail     |           1076 |     1000 |              107.6
+ Bagerhat Cyclone Shelter #1    | Bagerhat    |            161 |      150 |              107.3
+ Khulna Cyclone Shelter #1      | Khulna      |            322 |      300 |              107.3
+ Sylhet Primary School #2       | Sylhet      |            321 |      300 |              107.0
+ Moulvibazar Flood Shelter #4   | Moulvibazar |            533 |      500 |              106.6
+ Feni Flood Shelter #4          | Feni        |            213 |      200 |              106.5
+ Sunamganj Flood Shelter #4     | Sunamganj   |            201 |      200 |              100.5
+(24 rows)
+
+  district   | avg_occupancy_pct 
+-------------+-------------------
+ Bhola       |              58.2
+ Khulna      |              56.2
+ Bogura      |              51.5
+ Patuakhali  |              48.7
+ Cox's Bazar |              48.4
+ Feni        |              47.9
+ Chattogram  |              47.7
+ Habiganj    |              47.6
+ Bagerhat    |              46.3
+ Sunamganj   |              45.8
+ Barisal     |              45.5
+ Satkhira    |              44.6
+ Tangail     |              44.6
+ Moulvibazar |              44.2
+ Cumilla     |              42.9
+ Kurigram    |              42.6
+ Sylhet      |              42.0
+ Lalmonirhat |              41.6
+ Noakhali    |              40.0
+ Jamalpur    |              34.3
+(20 rows)
+
+ year | total_aid_cost_bdt 
+------+--------------------
+ 2007 |        14113899.83
+ 2009 |         3701677.96
+ 2017 |        12581430.44
+ 2020 |        56813421.67
+ 2022 |        58047777.03
+ 2023 |         1735893.14
+ 2024 |        28673128.05
+(7 rows)
+
+              event_name              | total_cash_donations_bdt | total_in_kind_value_bdt 
+--------------------------------------+--------------------------+-------------------------
+ August 2024 Bangladesh Floods        |              21542321.08 |             11625458.66
+ 2020 South Asian Floods (Bangladesh) |              18845989.46 |             13039454.13
+ 2022 Sylhet-Sunamganj Flood          |              18812412.84 |             15543451.47
+ Cyclone Sidr                         |              17756037.32 |             13651337.75
+ Cyclone Aila                         |               4682875.09 |              1892347.96
+ 2017 Sunamganj Flash Flood           |               3756488.76 |              2349040.56
+ Cyclone Amphan                       |               3448146.23 |              2257733.15
+ Cyclone Mocha                        |               1554590.90 |              1128362.31
+(8 rows)
+
+                org_name                 |   org_type    | total_expenditure_bdt 
+-----------------------------------------+---------------+-----------------------
+ World Food Programme                    | International |           27039399.63
+ UNICEF Bangladesh                       | International |           27033616.52
+ BRAC                                    | NGO           |           25941230.62
+ Bangladesh Red Crescent Society         | NGO           |           25275095.52
+ Cyclone Preparedness Programme (CPP)    | Government    |           24343008.05
+ Bangladesh Armed Forces (Relief Wing)   | Military      |           23664387.72
+ Department of Disaster Management (DDM) | Government    |           22370490.06
+(7 rows)
+
+   division    |   district    | total_displaced 
+---------------+---------------+-----------------
+ Barisal       | Barisal       |          136594
+ Barisal       | Bhola         |           86690
+ Barisal       | Patuakhali    |          112988
+ Barisal       | ALL DISTRICTS |          336272
+ Chattogram    | Chattogram    |          130394
+ Chattogram    | Cox's Bazar   |           21172
+ Chattogram    | Cumilla       |          168609
+ Chattogram    | Feni          |           60187
+ Chattogram    | Noakhali      |          108692
+ Chattogram    | ALL DISTRICTS |          489054
+ Dhaka         | Tangail       |           73135
+ Dhaka         | ALL DISTRICTS |           73135
+ Khulna        | Bagerhat      |          125762
+ Khulna        | Khulna        |          127047
+ Khulna        | Satkhira      |           81738
+ Khulna        | ALL DISTRICTS |          334547
+ Mymensingh    | Jamalpur      |          137049
+ Mymensingh    | ALL DISTRICTS |          137049
+ Rajshahi      | Bogura        |           76859
+ Rajshahi      | ALL DISTRICTS |           76859
+ Rangpur       | Kurigram      |          117416
+ Rangpur       | Lalmonirhat   |          145199
+ Rangpur       | ALL DISTRICTS |          262615
+ Sylhet        | Habiganj      |           52733
+ Sylhet        | Moulvibazar   |          141498
+ Sylhet        | Sunamganj     |          128738
+ Sylhet        | Sylhet        |          174751
+ Sylhet        | ALL DISTRICTS |          497720
+ ALL DIVISIONS | ALL DISTRICTS |         2207251
+(29 rows)
+
+ year | month_name | deaths | displaced 
+------+------------+--------+-----------
+ 2017 | April      |     10 |    126999
+ 2022 | May        |     34 |    214059
+ 2022 | June       |     25 |    156662
+(3 rows)
+
+          event_name           |  district  | displaced | economic_loss_bdt 
+-------------------------------+------------+-----------+-------------------
+ August 2024 Bangladesh Floods | Cumilla    |     14651 |       77370845.42
+ August 2024 Bangladesh Floods | Cumilla    |     14470 |       73686519.44
+ August 2024 Bangladesh Floods | Cumilla    |     13618 |       70002193.47
+ August 2024 Bangladesh Floods | Cumilla    |     12974 |       66317867.50
+ August 2024 Bangladesh Floods | Cumilla    |     12503 |       62633541.53
+ August 2024 Bangladesh Floods | Cumilla    |     11496 |       58949215.55
+ August 2024 Bangladesh Floods | Chattogram |      9227 |       56541545.94
+ 2017 Sunamganj Flash Flood    | Sylhet     |      4065 |       55418118.64
+ August 2024 Bangladesh Floods | Cumilla    |     10780 |       55264889.58
+ August 2024 Bangladesh Floods | Chattogram |      8932 |       53849091.37
+ 2017 Sunamganj Flash Flood    | Sylhet     |      3898 |       52647212.71
+ August 2024 Bangladesh Floods | Cumilla    |     10082 |       51580563.61
+ August 2024 Bangladesh Floods | Chattogram |      8304 |       51156636.80
+ 2017 Sunamganj Flash Flood    | Sylhet     |      3674 |       49876306.78
+ 2022 Sylhet-Sunamganj Flood   | Habiganj   |      1922 |       48490374.67
+(15 rows)
+
+         event_name          |  district   | full_date  | deaths | displaced 
+-----------------------------+-------------+------------+--------+-----------
+ 2022 Sylhet-Sunamganj Flood | Sunamganj   | 2022-05-15 |      0 |      2198
+ 2022 Sylhet-Sunamganj Flood | Habiganj    | 2022-05-15 |      1 |      1922
+ 2022 Sylhet-Sunamganj Flood | Moulvibazar | 2022-05-15 |      0 |      5818
+ 2022 Sylhet-Sunamganj Flood | Sylhet      | 2022-05-15 |      1 |      5414
+ 2022 Sylhet-Sunamganj Flood | Sylhet      | 2022-05-16 |      0 |      5132
+ 2022 Sylhet-Sunamganj Flood | Moulvibazar | 2022-05-16 |      0 |      5697
+ 2022 Sylhet-Sunamganj Flood | Habiganj    | 2022-05-16 |      0 |      1820
+ 2022 Sylhet-Sunamganj Flood | Sunamganj   | 2022-05-16 |      1 |      2120
+ 2022 Sylhet-Sunamganj Flood | Sunamganj   | 2022-05-17 |      0 |      2087
+ 2022 Sylhet-Sunamganj Flood | Habiganj    | 2022-05-17 |      0 |      1678
+ 2022 Sylhet-Sunamganj Flood | Sylhet      | 2022-05-17 |      0 |      5170
+ 2022 Sylhet-Sunamganj Flood | Moulvibazar | 2022-05-17 |      0 |      5541
+ 2022 Sylhet-Sunamganj Flood | Sylhet      | 2022-05-18 |      2 |      4970
+ 2022 Sylhet-Sunamganj Flood | Moulvibazar | 2022-05-18 |      0 |      5416
+ 2022 Sylhet-Sunamganj Flood | Sunamganj   | 2022-05-18 |      1 |      2043
+ 2022 Sylhet-Sunamganj Flood | Habiganj    | 2022-05-18 |      0 |      1660
+ 2022 Sylhet-Sunamganj Flood | Habiganj    | 2022-05-19 |      1 |      1727
+ 2022 Sylhet-Sunamganj Flood | Sunamganj   | 2022-05-19 |      0 |      2007
+ 2022 Sylhet-Sunamganj Flood | Moulvibazar | 2022-05-19 |      0 |      5377
+ 2022 Sylhet-Sunamganj Flood | Sylhet      | 2022-05-19 |      0 |      4981
+ 2022 Sylhet-Sunamganj Flood | Sylhet      | 2022-05-20 |      0 |      4818
+ 2022 Sylhet-Sunamganj Flood | Moulvibazar | 2022-05-20 |      2 |      5190
+ 2022 Sylhet-Sunamganj Flood | Sunamganj   | 2022-05-20 |      0 |      1888
+ 2022 Sylhet-Sunamganj Flood | Habiganj    | 2022-05-20 |      0 |      1665
+ 2022 Sylhet-Sunamganj Flood | Moulvibazar | 2022-05-21 |      1 |      5078
+ 2022 Sylhet-Sunamganj Flood | Habiganj    | 2022-05-21 |      0 |      1633
+ 2022 Sylhet-Sunamganj Flood | Sunamganj   | 2022-05-21 |      1 |      1903
+ 2022 Sylhet-Sunamganj Flood | Sylhet      | 2022-05-21 |      0 |      4642
+ 2022 Sylhet-Sunamganj Flood | Sunamganj   | 2022-05-22 |      0 |      1805
+ 2022 Sylhet-Sunamganj Flood | Moulvibazar | 2022-05-22 |      0 |      4969
+ 2022 Sylhet-Sunamganj Flood | Habiganj    | 2022-05-22 |      0 |      1568
+ 2022 Sylhet-Sunamganj Flood | Sylhet      | 2022-05-22 |      1 |      4573
+ 2022 Sylhet-Sunamganj Flood | Sylhet      | 2022-05-23 |      1 |      4424
+ 2022 Sylhet-Sunamganj Flood | Habiganj    | 2022-05-23 |      0 |      1581
+ 2022 Sylhet-Sunamganj Flood | Moulvibazar | 2022-05-23 |      1 |      4588
+ 2022 Sylhet-Sunamganj Flood | Sunamganj   | 2022-05-23 |      1 |      1764
+ 2022 Sylhet-Sunamganj Flood | Moulvibazar | 2022-05-24 |      2 |      4604
+ 2022 Sylhet-Sunamganj Flood | Sunamganj   | 2022-05-24 |      1 |      1749
+ 2022 Sylhet-Sunamganj Flood | Sylhet      | 2022-05-24 |      0 |      4313
+ 2022 Sylhet-Sunamganj Flood | Habiganj    | 2022-05-24 |      2 |      1480
+ 2022 Sylhet-Sunamganj Flood | Habiganj    | 2022-05-25 |      2 |      1451
+ 2022 Sylhet-Sunamganj Flood | Sylhet      | 2022-05-25 |      2 |      4300
+ 2022 Sylhet-Sunamganj Flood | Sunamganj   | 2022-05-25 |      0 |      1730
+ 2022 Sylhet-Sunamganj Flood | Moulvibazar | 2022-05-25 |      0 |      4724
+ 2022 Sylhet-Sunamganj Flood | Sylhet      | 2022-05-26 |      0 |      4232
+ 2022 Sylhet-Sunamganj Flood | Habiganj    | 2022-05-26 |      0 |      1420
+ 2022 Sylhet-Sunamganj Flood | Sunamganj   | 2022-05-26 |      0 |      1633
+ 2022 Sylhet-Sunamganj Flood | Moulvibazar | 2022-05-26 |      1 |      4392
+ 2022 Sylhet-Sunamganj Flood | Sunamganj   | 2022-05-27 |      0 |      1585
+ 2022 Sylhet-Sunamganj Flood | Habiganj    | 2022-05-27 |      0 |      1337
+ 2022 Sylhet-Sunamganj Flood | Sylhet      | 2022-05-27 |      0 |      3953
+ 2022 Sylhet-Sunamganj Flood | Moulvibazar | 2022-05-27 |      1 |      4379
+ 2022 Sylhet-Sunamganj Flood | Sylhet      | 2022-05-28 |      0 |      3902
+ 2022 Sylhet-Sunamganj Flood | Habiganj    | 2022-05-28 |      0 |      1331
+ 2022 Sylhet-Sunamganj Flood | Moulvibazar | 2022-05-28 |      0 |      4175
+ 2022 Sylhet-Sunamganj Flood | Sunamganj   | 2022-05-28 |      1 |      1526
+ 2022 Sylhet-Sunamganj Flood | Habiganj    | 2022-05-29 |      1 |      1257
+ 2022 Sylhet-Sunamganj Flood | Sunamganj   | 2022-05-29 |      0 |      1521
+ 2022 Sylhet-Sunamganj Flood | Moulvibazar | 2022-05-29 |      0 |      4113
+ 2022 Sylhet-Sunamganj Flood | Sylhet      | 2022-05-29 |      1 |      3753
+ 2022 Sylhet-Sunamganj Flood | Habiganj    | 2022-05-30 |      0 |      1226
+ 2022 Sylhet-Sunamganj Flood | Moulvibazar | 2022-05-30 |      0 |      3937
+ 2022 Sylhet-Sunamganj Flood | Sunamganj   | 2022-05-30 |      0 |      1430
+ 2022 Sylhet-Sunamganj Flood | Sylhet      | 2022-05-30 |      3 |      3657
+ 2022 Sylhet-Sunamganj Flood | Habiganj    | 2022-05-31 |      0 |      1247
+ 2022 Sylhet-Sunamganj Flood | Sylhet      | 2022-05-31 |      1 |      3517
+ 2022 Sylhet-Sunamganj Flood | Sunamganj   | 2022-05-31 |      0 |      1459
+ 2022 Sylhet-Sunamganj Flood | Moulvibazar | 2022-05-31 |      1 |      3859
+ 2022 Sylhet-Sunamganj Flood | Habiganj    | 2022-06-01 |      0 |      1184
+ 2022 Sylhet-Sunamganj Flood | Moulvibazar | 2022-06-01 |      0 |      3559
+ 2022 Sylhet-Sunamganj Flood | Sylhet      | 2022-06-01 |      3 |      3413
+ 2022 Sylhet-Sunamganj Flood | Sunamganj   | 2022-06-01 |      0 |      1346
+ 2022 Sylhet-Sunamganj Flood | Habiganj    | 2022-06-02 |      0 |      1174
+ 2022 Sylhet-Sunamganj Flood | Moulvibazar | 2022-06-02 |      0 |      3616
+ 2022 Sylhet-Sunamganj Flood | Sunamganj   | 2022-06-02 |      1 |      1380
+ 2022 Sylhet-Sunamganj Flood | Sylhet      | 2022-06-02 |      0 |      3293
+ 2022 Sylhet-Sunamganj Flood | Sunamganj   | 2022-06-03 |      0 |      1219
+ 2022 Sylhet-Sunamganj Flood | Sylhet      | 2022-06-03 |      0 |      3204
+ 2022 Sylhet-Sunamganj Flood | Habiganj    | 2022-06-03 |      0 |      1041
+ 2022 Sylhet-Sunamganj Flood | Moulvibazar | 2022-06-03 |      1 |      3438
+ 2022 Sylhet-Sunamganj Flood | Habiganj    | 2022-06-04 |      0 |      1061
+ 2022 Sylhet-Sunamganj Flood | Sunamganj   | 2022-06-04 |      1 |      1281
+ 2022 Sylhet-Sunamganj Flood | Sylhet      | 2022-06-04 |      0 |      3126
+ 2022 Sylhet-Sunamganj Flood | Moulvibazar | 2022-06-04 |      0 |      3292
+ 2022 Sylhet-Sunamganj Flood | Habiganj    | 2022-06-05 |      0 |      1078
+ 2022 Sylhet-Sunamganj Flood | Sylhet      | 2022-06-05 |      0 |      3028
+ 2022 Sylhet-Sunamganj Flood | Sunamganj   | 2022-06-05 |      0 |      1173
+ 2022 Sylhet-Sunamganj Flood | Moulvibazar | 2022-06-05 |      1 |      3136
+ 2022 Sylhet-Sunamganj Flood | Habiganj    | 2022-06-06 |      0 |       981
+ 2022 Sylhet-Sunamganj Flood | Moulvibazar | 2022-06-06 |      1 |      3114
+ 2022 Sylhet-Sunamganj Flood | Sylhet      | 2022-06-06 |      0 |      2852
+ 2022 Sylhet-Sunamganj Flood | Sunamganj   | 2022-06-06 |      0 |      1110
+ 2022 Sylhet-Sunamganj Flood | Habiganj    | 2022-06-07 |      2 |       917
+ 2022 Sylhet-Sunamganj Flood | Sylhet      | 2022-06-07 |      0 |      2654
+ 2022 Sylhet-Sunamganj Flood | Sunamganj   | 2022-06-07 |      0 |      1102
+ 2022 Sylhet-Sunamganj Flood | Moulvibazar | 2022-06-07 |      0 |      2967
+ 2022 Sylhet-Sunamganj Flood | Sunamganj   | 2022-06-08 |      0 |      1049
+ 2022 Sylhet-Sunamganj Flood | Moulvibazar | 2022-06-08 |      2 |      2878
+ 2022 Sylhet-Sunamganj Flood | Habiganj    | 2022-06-08 |      0 |       870
+ 2022 Sylhet-Sunamganj Flood | Sylhet      | 2022-06-08 |      0 |      2638
+ 2022 Sylhet-Sunamganj Flood | Sunamganj   | 2022-06-09 |      0 |      1009
+ 2022 Sylhet-Sunamganj Flood | Moulvibazar | 2022-06-09 |      0 |      2743
+ 2022 Sylhet-Sunamganj Flood | Sylhet      | 2022-06-09 |      0 |      2492
+ 2022 Sylhet-Sunamganj Flood | Habiganj    | 2022-06-09 |      0 |       880
+ 2022 Sylhet-Sunamganj Flood | Sunamganj   | 2022-06-10 |      0 |       915
+ 2022 Sylhet-Sunamganj Flood | Sylhet      | 2022-06-10 |      0 |      2422
+ 2022 Sylhet-Sunamganj Flood | Moulvibazar | 2022-06-10 |      0 |      2535
+ 2022 Sylhet-Sunamganj Flood | Habiganj    | 2022-06-10 |      1 |       877
+ 2022 Sylhet-Sunamganj Flood | Sylhet      | 2022-06-11 |      0 |      2291
+ 2022 Sylhet-Sunamganj Flood | Habiganj    | 2022-06-11 |      1 |       817
+ 2022 Sylhet-Sunamganj Flood | Sunamganj   | 2022-06-11 |      0 |       958
+ 2022 Sylhet-Sunamganj Flood | Moulvibazar | 2022-06-11 |      0 |      2513
+ 2022 Sylhet-Sunamganj Flood | Sylhet      | 2022-06-12 |      2 |      2230
+ 2022 Sylhet-Sunamganj Flood | Sunamganj   | 2022-06-12 |      0 |       852
+ 2022 Sylhet-Sunamganj Flood | Moulvibazar | 2022-06-12 |      0 |      2324
+ 2022 Sylhet-Sunamganj Flood | Habiganj    | 2022-06-12 |      0 |       723
+ 2022 Sylhet-Sunamganj Flood | Sunamganj   | 2022-06-13 |      0 |       823
+ 2022 Sylhet-Sunamganj Flood | Sylhet      | 2022-06-13 |      0 |      2028
+ 2022 Sylhet-Sunamganj Flood | Habiganj    | 2022-06-13 |      0 |       654
+ 2022 Sylhet-Sunamganj Flood | Moulvibazar | 2022-06-13 |      0 |      2116
+ 2022 Sylhet-Sunamganj Flood | Moulvibazar | 2022-06-14 |      0 |      2101
+ 2022 Sylhet-Sunamganj Flood | Habiganj    | 2022-06-14 |      0 |       652
+ 2022 Sylhet-Sunamganj Flood | Sylhet      | 2022-06-14 |      1 |      2004
+ 2022 Sylhet-Sunamganj Flood | Sunamganj   | 2022-06-14 |      0 |       762
+ 2022 Sylhet-Sunamganj Flood | Sylhet      | 2022-06-15 |      0 |      1836
+ 2022 Sylhet-Sunamganj Flood | Habiganj    | 2022-06-15 |      0 |       617
+ 2022 Sylhet-Sunamganj Flood | Moulvibazar | 2022-06-15 |      0 |      2047
+ 2022 Sylhet-Sunamganj Flood | Sunamganj   | 2022-06-15 |      0 |       726
+ 2022 Sylhet-Sunamganj Flood | Sylhet      | 2022-06-16 |      0 |      1707
+ 2022 Sylhet-Sunamganj Flood | Habiganj    | 2022-06-16 |      1 |       598
+ 2022 Sylhet-Sunamganj Flood | Sunamganj   | 2022-06-16 |      0 |       683
+ 2022 Sylhet-Sunamganj Flood | Moulvibazar | 2022-06-16 |      0 |      1836
+ 2022 Sylhet-Sunamganj Flood | Habiganj    | 2022-06-17 |      0 |       530
+ 2022 Sylhet-Sunamganj Flood | Moulvibazar | 2022-06-17 |      1 |      1674
+ 2022 Sylhet-Sunamganj Flood | Sunamganj   | 2022-06-17 |      0 |       635
+ 2022 Sylhet-Sunamganj Flood | Sylhet      | 2022-06-17 |      0 |      1579
+ 2022 Sylhet-Sunamganj Flood | Sunamganj   | 2022-06-18 |      0 |       581
+ 2022 Sylhet-Sunamganj Flood | Moulvibazar | 2022-06-18 |      1 |      1657
+ 2022 Sylhet-Sunamganj Flood | Habiganj    | 2022-06-18 |      0 |       526
+ 2022 Sylhet-Sunamganj Flood | Sylhet      | 2022-06-18 |      0 |      1539
+ 2022 Sylhet-Sunamganj Flood | Habiganj    | 2022-06-19 |      0 |       493
+ 2022 Sylhet-Sunamganj Flood | Sunamganj   | 2022-06-19 |      0 |       561
+ 2022 Sylhet-Sunamganj Flood | Moulvibazar | 2022-06-19 |      0 |      1486
+ 2022 Sylhet-Sunamganj Flood | Sylhet      | 2022-06-19 |      0 |      1353
+ 2022 Sylhet-Sunamganj Flood | Sylhet      | 2022-06-20 |      0 |      1330
+ 2022 Sylhet-Sunamganj Flood | Moulvibazar | 2022-06-20 |      0 |      1285
+ 2022 Sylhet-Sunamganj Flood | Sunamganj   | 2022-06-20 |      0 |       511
+ 2022 Sylhet-Sunamganj Flood | Habiganj    | 2022-06-20 |      0 |       448
+ 2022 Sylhet-Sunamganj Flood | Moulvibazar | 2022-06-21 |      0 |      1257
+ 2022 Sylhet-Sunamganj Flood | Sylhet      | 2022-06-21 |      0 |      1129
+ 2022 Sylhet-Sunamganj Flood | Habiganj    | 2022-06-21 |      0 |       402
+ 2022 Sylhet-Sunamganj Flood | Sunamganj   | 2022-06-21 |      0 |       452
+ 2022 Sylhet-Sunamganj Flood | Sylhet      | 2022-06-22 |      0 |      1027
+ 2022 Sylhet-Sunamganj Flood | Habiganj    | 2022-06-22 |      0 |       353
+ 2022 Sylhet-Sunamganj Flood | Sunamganj   | 2022-06-22 |      0 |       412
+ 2022 Sylhet-Sunamganj Flood | Moulvibazar | 2022-06-22 |      0 |      1121
+ 2022 Sylhet-Sunamganj Flood | Moulvibazar | 2022-06-23 |      0 |       951
+ 2022 Sylhet-Sunamganj Flood | Sylhet      | 2022-06-23 |      1 |       889
+ 2022 Sylhet-Sunamganj Flood | Habiganj    | 2022-06-23 |      0 |       323
+ 2022 Sylhet-Sunamganj Flood | Sunamganj   | 2022-06-23 |      0 |       338
+ 2022 Sylhet-Sunamganj Flood | Moulvibazar | 2022-06-24 |      0 |       872
+ 2022 Sylhet-Sunamganj Flood | Habiganj    | 2022-06-24 |      0 |       294
+ 2022 Sylhet-Sunamganj Flood | Sunamganj   | 2022-06-24 |      0 |       341
+ 2022 Sylhet-Sunamganj Flood | Sylhet      | 2022-06-24 |      0 |       826
+ 2022 Sylhet-Sunamganj Flood | Habiganj    | 2022-06-25 |      0 |       285
+ 2022 Sylhet-Sunamganj Flood | Sylhet      | 2022-06-25 |      1 |       845
+ 2022 Sylhet-Sunamganj Flood | Moulvibazar | 2022-06-25 |      0 |       905
+ 2022 Sylhet-Sunamganj Flood | Sunamganj   | 2022-06-25 |      0 |       326
+ 2022 Sylhet-Sunamganj Flood | Sunamganj   | 2022-06-26 |      0 |       332
+ 2022 Sylhet-Sunamganj Flood | Habiganj    | 2022-06-26 |      0 |       294
+ 2022 Sylhet-Sunamganj Flood | Sylhet      | 2022-06-26 |      0 |       809
+ 2022 Sylhet-Sunamganj Flood | Moulvibazar | 2022-06-26 |      0 |       842
+ 2022 Sylhet-Sunamganj Flood | Habiganj    | 2022-06-27 |      0 |       280
+ 2022 Sylhet-Sunamganj Flood | Sunamganj   | 2022-06-27 |      0 |       329
+ 2022 Sylhet-Sunamganj Flood | Moulvibazar | 2022-06-27 |      1 |       846
+ 2022 Sylhet-Sunamganj Flood | Sylhet      | 2022-06-27 |      1 |       758
+ 2022 Sylhet-Sunamganj Flood | Moulvibazar | 2022-06-28 |      0 |       841
+ 2022 Sylhet-Sunamganj Flood | Sylhet      | 2022-06-28 |      0 |       820
+ 2022 Sylhet-Sunamganj Flood | Habiganj    | 2022-06-28 |      0 |       242
+ 2022 Sylhet-Sunamganj Flood | Sunamganj   | 2022-06-28 |      0 |       335
+ 2022 Sylhet-Sunamganj Flood | Habiganj    | 2022-06-29 |      0 |       288
+ 2022 Sylhet-Sunamganj Flood | Moulvibazar | 2022-06-29 |      0 |       854
+ 2022 Sylhet-Sunamganj Flood | Sunamganj   | 2022-06-29 |      0 |       336
+ 2022 Sylhet-Sunamganj Flood | Sylhet      | 2022-06-29 |      1 |       789
+ 2022 Sylhet-Sunamganj Flood | Habiganj    | 2022-06-30 |      0 |       247
+ 2022 Sylhet-Sunamganj Flood | Moulvibazar | 2022-06-30 |      0 |       835
+ 2022 Sylhet-Sunamganj Flood | Sylhet      | 2022-06-30 |      0 |       802
+ 2022 Sylhet-Sunamganj Flood | Sunamganj   | 2022-06-30 |      0 |       302
+(188 rows)
+
+                org_name                 | flood_cost_bdt | cyclone_cost_bdt 
+-----------------------------------------+----------------+------------------
+ BRAC                                    |    22315048.95 |       3626181.67
+ Bangladesh Armed Forces (Relief Wing)   |    20762742.11 |       2901645.61
+ Bangladesh Red Crescent Society         |    21727882.85 |       3547212.67
+ Cyclone Preparedness Programme (CPP)    |    21441636.28 |       2901371.77
+ Department of Disaster Management (DDM) |    19442575.16 |       2927914.90
+ UNICEF Bangladesh                       |    23752505.53 |       3281110.99
+ World Food Programme                    |    23694662.22 |       3344737.41
+(7 rows)
+
+ district | population | vulnerability_index | valid_from |  valid_to  | is_current 
+----------+------------+---------------------+------------+------------+------------
+ Khulna   |    2256000 |                8.58 | 2007-01-01 | 2021-12-31 | f
+ Khulna   |    2400000 |                8.58 | 2022-01-01 |            | t
+(2 rows)
+
+         event_name          | district | population_at_event | population_today | displaced | displaced_per_1000_people 
+-----------------------------+----------+---------------------+------------------+-----------+---------------------------
+ Cyclone Aila                | Khulna   |             2256000 |          2400000 |     72136 |                      32.0
+ Cyclone Amphan              | Khulna   |             2256000 |          2400000 |     54911 |                      24.3
+ 2017 Sunamganj Flash Flood  | Sylhet   |             3572000 |          3800000 |     43287 |                      12.1
+ 2022 Sylhet-Sunamganj Flood | Sylhet   |             3800000 |          3800000 |    131464 |                      34.6
+(4 rows)
+
