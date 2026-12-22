@@ -155,15 +155,15 @@
       "pct": "123"
     },
     {
-      "shelter": "Habiganj Cyclone Shelter #1 (Habiganj)",
-      "capacity": 750,
-      "peak_occupancy": 925,
-      "pct": "123"
-    },
-    {
       "shelter": "Sylhet Primary School #2 (Sylhet)",
       "capacity": 300,
       "peak_occupancy": 369,
+      "pct": "123"
+    },
+    {
+      "shelter": "Habiganj Cyclone Shelter #1 (Habiganj)",
+      "capacity": 750,
+      "peak_occupancy": 925,
       "pct": "123"
     },
     {
@@ -179,15 +179,15 @@
       "pct": "118"
     },
     {
-      "shelter": "Moulvibazar Cyclone Shelter #1 (Moulvibazar)",
-      "capacity": 300,
-      "peak_occupancy": 351,
-      "pct": "117"
-    },
-    {
       "shelter": "Sunamganj Flood Shelter #4 (Sunamganj)",
       "capacity": 200,
       "peak_occupancy": 234,
+      "pct": "117"
+    },
+    {
+      "shelter": "Moulvibazar Cyclone Shelter #1 (Moulvibazar)",
+      "capacity": 300,
+      "peak_occupancy": 351,
       "pct": "117"
     },
     {
